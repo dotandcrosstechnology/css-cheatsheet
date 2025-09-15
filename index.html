@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Cheatsheet | Dot and Cross Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .instructor-info {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .company {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .search-bar {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .search-bar input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .property {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .property:last-child {
+            border-bottom: none;
+        }
+
+        .property-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .property-value {
+            font-family: 'Courier New', monospace;
+            background: #f8f9ff;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #667eea;
+            border: 1px solid #e8ecff;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .example {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #e0f2fe;
+        }
+
+        .example h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+
+        .highlight {
+            background: #fffbf0;
+            border-left: 4px solid #ffa726;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>CSS Cheatsheet</h1>
+                <p>Complete Reference Guide for CSS Properties & Values</p>
+                <div class="instructor-info">
+                    <div>Instructor: <strong>Anas Yousaf</strong></div>
+                    <div class="company">Dot and Cross Technology</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search CSS properties..." onkeyup="filterSections()">
+        </div>
+
+        <div class="grid" id="sectionsContainer">
+            <!-- Layout & Display -->
+            <div class="section">
+                <h2>Layout & Display</h2>
+                <div class="property">
+                    <span class="property-name">display</span>
+                    <span class="property-value">block | inline | flex | grid</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">position</span>
+                    <span class="property-value">static | relative | absolute | fixed</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">float</span>
+                    <span class="property-value">left | right | none</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">clear</span>
+                    <span class="property-value">left | right | both | none</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">overflow</span>
+                    <span class="property-value">visible | hidden | scroll | auto</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+.container {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;position: relative;<br>
+&nbsp;&nbsp;overflow: hidden;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flexbox -->
+            <div class="section">
+                <h2>Flexbox</h2>
+                <div class="property">
+                    <span class="property-name">flex-direction</span>
+                    <span class="property-value">row | column | row-reverse</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">justify-content</span>
+                    <span class="property-value">flex-start | center | space-between</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">align-items</span>
+                    <span class="property-value">stretch | center | flex-start</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">flex-wrap</span>
+                    <span class="property-value">nowrap | wrap | wrap-reverse</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">flex</span>
+                    <span class="property-value">1 | 0 1 auto | none</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+.flex-container {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+&nbsp;&nbsp;align-items: center;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="section">
+                <h2>Grid</h2>
+                <div class="property">
+                    <span class="property-name">grid-template-columns</span>
+                    <span class="property-value">1fr 2fr | repeat(3, 1fr)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">grid-template-rows</span>
+                    <span class="property-value">auto | 100px 200px</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">grid-gap</span>
+                    <span class="property-value">10px | 20px 15px</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">grid-area</span>
+                    <span class="property-value">1 / 2 / 3 / 4</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">place-items</span>
+                    <span class="property-value">center | start end</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+.grid-container {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>
+&nbsp;&nbsp;grid-gap: 20px;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typography -->
+            <div class="section">
+                <h2>Typography</h2>
+                <div class="property">
+                    <span class="property-name">font-family</span>
+                    <span class="property-value">Arial, sans-serif</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">font-size</span>
+                    <span class="property-value">16px | 1rem | large</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">font-weight</span>
+                    <span class="property-value">normal | bold | 400 | 700</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">text-align</span>
+                    <span class="property-value">left | center | right | justify</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">line-height</span>
+                    <span class="property-value">1.5 | 24px | normal</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">text-decoration</span>
+                    <span class="property-value">none | underline | overline</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+h1 {<br>
+&nbsp;&nbsp;font-family: 'Arial', sans-serif;<br>
+&nbsp;&nbsp;font-size: 2rem;<br>
+&nbsp;&nbsp;font-weight: 700;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colors & Backgrounds -->
+            <div class="section">
+                <h2>Colors & Backgrounds</h2>
+                <div class="property">
+                    <span class="property-name">color</span>
+                    <span class="property-value">#ff0000 | rgb(255,0,0) | red</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">background-color</span>
+                    <span class="property-value">#ffffff | rgba(0,0,0,0.5)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">background-image</span>
+                    <span class="property-value">url('image.jpg')</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">background-size</span>
+                    <span class="property-value">cover | contain | 100% 50%</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">background-position</span>
+                    <span class="property-value">center | top right | 50% 50%</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">background-repeat</span>
+                    <span class="property-value">no-repeat | repeat-x | repeat-y</span>
+                </div>
+                <div class="example">
+                    <h4>Gradient Example:</h4>
+                    <div class="code-block">
+.gradient {<br>
+&nbsp;&nbsp;background: linear-gradient(45deg, #ff6b6b, #4ecdc4);<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Box Model -->
+            <div class="section">
+                <h2>Box Model</h2>
+                <div class="property">
+                    <span class="property-name">width</span>
+                    <span class="property-value">100px | 50% | auto | max-content</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">height</span>
+                    <span class="property-value">200px | 100vh | auto | fit-content</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">margin</span>
+                    <span class="property-value">10px | 10px 20px | auto</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">padding</span>
+                    <span class="property-value">15px | 10px 20px 15px 5px</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">border</span>
+                    <span class="property-value">1px solid #ccc</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">box-sizing</span>
+                    <span class="property-value">border-box | content-box</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+.box {<br>
+&nbsp;&nbsp;width: 200px;<br>
+&nbsp;&nbsp;padding: 20px;<br>
+&nbsp;&nbsp;margin: 10px auto;<br>
+&nbsp;&nbsp;box-sizing: border-box;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Borders & Shadows -->
+            <div class="section">
+                <h2>Borders & Shadows</h2>
+                <div class="property">
+                    <span class="property-name">border-radius</span>
+                    <span class="property-value">5px | 50% | 10px 20px</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">border-style</span>
+                    <span class="property-value">solid | dashed | dotted | none</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">border-width</span>
+                    <span class="property-value">1px | thin | medium | thick</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">box-shadow</span>
+                    <span class="property-value">0 2px 4px rgba(0,0,0,0.1)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">text-shadow</span>
+                    <span class="property-value">1px 1px 2px #000</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+.card {<br>
+&nbsp;&nbsp;border-radius: 12px;<br>
+&nbsp;&nbsp;box-shadow: 0 4px 12px rgba(0,0,0,0.15);<br>
+&nbsp;&nbsp;border: 1px solid #e0e0e0;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transitions & Animations -->
+            <div class="section">
+                <h2>Transitions & Animations</h2>
+                <div class="property">
+                    <span class="property-name">transition</span>
+                    <span class="property-value">all 0.3s ease</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">transition-property</span>
+                    <span class="property-value">opacity | transform | all</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">transition-duration</span>
+                    <span class="property-value">0.3s | 300ms | 1s</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">transition-timing-function</span>
+                    <span class="property-value">ease | linear | ease-in-out</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">animation</span>
+                    <span class="property-value">slideIn 1s ease-in-out</span>
+                </div>
+                <div class="example">
+                    <h4>Hover Effect Example:</h4>
+                    <div class="code-block">
+.button {<br>
+&nbsp;&nbsp;transition: all 0.3s ease;<br>
+}<br><br>
+.button:hover {<br>
+&nbsp;&nbsp;transform: translateY(-2px);<br>
+&nbsp;&nbsp;box-shadow: 0 8px 20px rgba(0,0,0,0.2);<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transform -->
+            <div class="section">
+                <h2>Transform</h2>
+                <div class="property">
+                    <span class="property-name">transform</span>
+                    <span class="property-value">translate(10px, 20px)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">rotate</span>
+                    <span class="property-value">rotate(45deg)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">scale</span>
+                    <span class="property-value">scale(1.5) | scaleX(2)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">skew</span>
+                    <span class="property-value">skew(20deg, 10deg)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">transform-origin</span>
+                    <span class="property-value">center | top left | 50% 50%</span>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <div class="code-block">
+.rotate-on-hover:hover {<br>
+&nbsp;&nbsp;transform: rotate(180deg) scale(1.1);<br>
+&nbsp;&nbsp;transform-origin: center;<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Design -->
+            <div class="section">
+                <h2>Responsive Design</h2>
+                <div class="property">
+                    <span class="property-name">@media</span>
+                    <span class="property-value">(max-width: 768px)</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">viewport units</span>
+                    <span class="property-value">vw | vh | vmin | vmax</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">rem units</span>
+                    <span class="property-value">1rem | 1.5rem | 2rem</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">em units</span>
+                    <span class="property-value">1em | 0.8em | 1.2em</span>
+                </div>
+                <div class="example">
+                    <h4>Media Query Example:</h4>
+                    <div class="code-block">
+@media (max-width: 768px) {<br>
+&nbsp;&nbsp;.container {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;padding: 10px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 0.9rem;<br>
+&nbsp;&nbsp;}<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Selectors -->
+            <div class="section highlight">
+                <h2>CSS Selectors</h2>
+                <div class="property">
+                    <span class="property-name">.class</span>
+                    <span class="property-value">Class selector</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">#id</span>
+                    <span class="property-value">ID selector</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">element</span>
+                    <span class="property-value">Element selector</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">:hover</span>
+                    <span class="property-value">Pseudo-class</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">::before</span>
+                    <span class="property-value">Pseudo-element</span>
+                </div>
+                <div class="property">
+                    <span class="property-name">[attribute]</span>
+                    <span class="property-value">Attribute selector</span>
+                </div>
+                <div class="example">
+                    <h4>Combining Selectors:</h4>
+                    <div class="code-block">
+.container > .item:first-child {<br>
+&nbsp;&nbsp;margin-top: 0;<br>
+}<br><br>
+button:hover::after {<br>
+&nbsp;&nbsp;content: " →";<br>
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Dot and Cross Technology | CSS Cheatsheet by Instructor Anas Yousaf</p>
+            <p>Keep coding and stay creative! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        function filterSections() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const sectionText = section.textContent.toLowerCase();
+                if (sectionText.includes(searchTerm)) {
+                    section.style.display = 'block';
+                    section.style.animation = 'fadeIn 0.3s ease';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add smooth scrolling for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
